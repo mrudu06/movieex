@@ -1,0 +1,15 @@
+CREATE TABLE IF NOT EXISTS raw_movies (
+    id SERIAL PRIMARY KEY,
+    movie_data JSONB
+);
+SELECT movie_data->>'Title' 
+FROM raw_movies 
+WHERE movie_data->>'Director' = 'Christopher Nolan';
+
+-- Find all movies released after 2010 with a rating > 7.0
+-- Note: We cast the text value to numeric for comparison
+SELECT 
+    movie_data->>'Title' as Title, 
+    movie_data->>'imdbRating' as Rating
+FROM raw_movies
+WHERE (movie_data->>'imdbRating')::numeric > 7.0;
